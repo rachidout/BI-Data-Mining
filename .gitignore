@@ -1,0 +1,38 @@
+# IDE
+.vs/
+.idea/
+.vscode/
+.metadata/
+
+# Build files
+bin/
+obj/
+target/
+*.class
+*.user
+*.suo
+
+# SQL Server
+*.mdf
+*.ldf
+*.bak
+
+# Talend
+.Java/
+temp/
+*.log
+
+# Power BI
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+**/credentials.json
+**/secrets.json
+
+# Operating system
+.DS_Store
+Thumbs.db
