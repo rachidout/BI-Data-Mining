@@ -35,7 +35,7 @@ Indicateurs complémentaires proposés : total des jours d'absence, nombre d'emp
 
 ## Règles métier proposées (non imposées par le sujet)
 
-- Calendrier commun : lundi à vendredi, hors jours fériés définis par l'équipe.
+- Calendrier commun : du lundi au vendredi, sans exclusion des jours fériés. Les samedis et dimanches sont exclus des jours de travail théoriques.
 - Pour les données fictives, chaque employé est actif sur toute la période d'observation (la source ne donne pas de dates d'embauche ni de départ). Les horaires individuels et changements d'affectation sont hors périmètre initial.
 - Seules les demandes acceptées, selon un statut convenu, alimentent les absences.
 - Absences en journées entières pour la première version ; au plus une catégorie d'absence par employé et par jour. Les chevauchements et incohérences sont à rejeter ou résoudre avant chargement.
