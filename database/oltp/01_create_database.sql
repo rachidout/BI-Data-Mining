@@ -1,3 +1,8 @@
-SELECT name
-FROM sys.databases
-WHERE name = 'AbsenceDB';
+USE master;
+GO
+
+IF DB_ID(N'AbsenceDB') IS NULL
+BEGIN
+    CREATE DATABASE AbsenceDB;
+END;
+GO
