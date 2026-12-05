@@ -152,12 +152,12 @@ BI-Data-Mining/
 
 ## Project Roadmap
 
-- [ ] Requirements analysis
-- [ ] AbsenceDB relational database design and implementation
-- [ ] Conceptual warehouse modeling and R-OLAP schema
-- [ ] Data Warehouse implementation (3 dimensions, 1 fact table)
-- [ ] Talend ETL mappings and loading
-- [ ] SQL validation and absenteeism KPI calculation
+- [ ] Requirements analysis (documented; team validation pending)
+- [x] AbsenceDB relational database design and implementation
+- [ ] Conceptual warehouse modeling and R-OLAP schema (documented; team validation pending)
+- [x] Data Warehouse implementation (3 dimensions, 1 fact table)
+- [x] Talend ETL mappings and loading
+- [ ] SQL validation and absenteeism KPI calculation (ETL checks completed; further analysis pending)
 - [ ] Power BI dashboard development
 - [ ] Historical data preparation and K-Means clustering (3 groups)
 - [ ] Optional SSAS cube and MDX analysis
