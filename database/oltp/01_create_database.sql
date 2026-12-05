@@ -1,0 +1,8 @@
+USE master;
+GO
+
+IF DB_ID(N'AbsenceDB') IS NULL
+BEGIN
+    CREATE DATABASE AbsenceDB;
+END;
+GO

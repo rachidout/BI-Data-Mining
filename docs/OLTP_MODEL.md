@@ -1,6 +1,6 @@
 # Modèle opérationnel — AbsenceDB
 
-**Statut : proposition à valider.**  
+**Statut : schéma implémenté dans `database/oltp/` ; règles métier proposées à confirmer.**
 Issue : [#2](https://github.com/rachidout/BI-Data-Mining/issues/2).
 
 ## Modèle relationnel proposé
@@ -75,13 +75,15 @@ Clé primaire de Detail_Absence : (num_demande, code_employe). Une demande peut 
 - Les types Oracle VARCHAR2 et NUMBER sont adaptés à SQL Server.
 - Les identifiants des détails sont harmonisés avec les types des clés référencées ; la figure semble mélanger VARCHAR2 et NUMBER.
 - Les FK id_ville et id_categorie matérialisent les relations de la figure.
-- La figure semble indiquer DATE pour taux_absenteisme. Il est proposé de conserver cet attribut en DECIMAL nullable pour respecter son sens, sans le considérer comme source de vérité analytique. Le confirmer si nécessaire avec le professeur.
+- La figure indique `FLOAT` pour `taux_absenteisme` ; l'implémentation SQL le représente en `DECIMAL(5,2) NULL`. Cette valeur reste informative et ne constitue pas la source de vérité analytique : le taux décisionnel est recalculé à partir des jours d'absence et des jours théoriques.
 - La clé composée et les cardinalités 1:N sont déduites des relations ; elles restent à valider.
 
-## Contraintes proposées
+## Contraintes implémentées et règles proposées
 
-PK et FK non nulles, date_fin >= date_debut, nb_jour >= 0 et, si renseigné, taux_absenteisme entre 0 et 100. Le domaine des statuts et la gestion des chevauchements doivent être fixés avant l'implémentation.
+Les scripts implémentent les PK et FK, les colonnes obligatoires, `date_fin >= date_debut`, `nb_jour >= 0` et, si renseigné, `taux_absenteisme` entre 0 et 100. Le domaine de statuts codé est `Acceptee`, `Refusee` et `En attente` ; ces valeurs doivent encore être confirmées avec l'équipe.
+
+L'absence de chevauchement entre demandes acceptées d'un même employé reste une règle proposée et n'est pas contrôlée par les contraintes SQL actuelles. Elle devra être validée avant de définir le contrôle correspondant dans les données synthétiques ou l'ETL.
 
 La source ne fournit pas explicitement les jours de travail théoriques. Le calendrier de l'entrepôt sera généré selon les hypothèses du [document de besoins](REQUIREMENTS.md). Aucun nouveau champ opérationnel n'est imposé à ce stade.
 
-Prochain livrable : scripts SQL dans database/oltp/ (issue #4).
+L'ordre d'exécution des scripts est décrit dans [`database/oltp/README.md`](../database/oltp/README.md).
